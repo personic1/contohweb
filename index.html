@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Work To Create</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #d3d3d3;
+    }
+
+    header {
+      background: #626f78;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    /* Produk Utama */
+    #home {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .product {
+      background: #626f78;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product h3 {
+      margin: 10px;
+      font-size: 1.1em;
+      color: white;
+    }
+
+    /* Halaman Detail */
+    #detail {
+      display: none;
+      padding: 20px;
+    }
+
+    #detail h2 {
+      margin-top: 15px;
+    }
+
+    #detail p {
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px 5px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    .btn-back,
+    .btn-buy {
+      background: #626f78;
+      color: white;
+    }
+
+    /* Slider */
+    .photo-slider {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 10px;
+    }
+
+    .photo-slider img {
+      max-width: 320px;
+      border-radius: 10px;
+      scroll-snap-align: center;
+      flex-shrink: 0;
+    }
+
+    .photo-indicator {
+      text-align: center;
+      font-size: 0.9em;
+      color: #555;
+      margin: 8px 0;
+    }
+
+    .dots {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 0 4px;
+      border-radius: 50%;
+      background: white;
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      background: black;
+    }
+  </style>
+</head>
+<body>
+  <header>
+      <p>Work To Create</p>
+  </header>
+
+  <!-- Halaman Utama -->
+  <section id="home"></section>
+
+  <!-- Halaman Detail -->
+  <section id="detail">
+    <button class="btn btn-back" onclick="goHome()">← Kembali</button>
+    <div id="detail-content"></div>
+  </section>
+
+  <script>
+    const products = [
+      {
+        name: "BEDROOM",
+        desc: "Desain kamar modern dengan finishing kayu dan pencahayaan elegan.",
+        img: ["https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg"]
+    },
+      {
+        name: "Living Room",
+        desc: "Kamar minimalis dengan material kayu dan konsep clean.",
+        img: ["https://i.ibb.co.com/zhnmjWy8/342cb0d9-1f22-4988-8760-bcece60d11b6.jpg","https://i.ibb.co.com/zhnmjWy8/342cb0d9-1f22-4988-8760-bcece60d11b6.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg"]
+      },
+      {
+        name: "Workspace Minimalis",
+        desc: "Ruang kerja nyaman dengan meja kayu dan rak minimalis.",
+        img: ["https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg"]
+      },
+      {
+        name: "Meja & Rak Dinding",
+        desc: "Set meja dengan rak dinding kayu natural modern.",
+        img: ["https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg"]
+      },
+      {
+        name: "Dapur Modern",
+        desc: "Dapur modern full set dengan material premium dan kitchen set lengkap.",
+        img: ["https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg","https://i.ibb.co.com/XkNvsjF0/922ea178-49a7-496b-aa8c-7f19d6f7f968.jpg"]
+      }
+    ];
+
+    const homeDiv = document.getElementById("home");
+    const detailDiv = document.getElementById("detail");
+    const detailContent = document.getElementById("detail-content");
+
+    // Tampilkan semua produk
+    products.forEach((p, i) => {
+      const card = document.createElement("div");
+      card.className = "product";
+      card.onclick = () => showDetail(i);
+      card.innerHTML = `
+        <img src="${p.img[0]}" alt="${p.name}">
+        <h3>${p.name}</h3>
+      `;
+      homeDiv.appendChild(card);
+    });
+
+    function showDetail(index) {
+      const p = products[index];
+
+      detailContent.innerHTML = `
+        <div class="photo-slider" id="slider-${index}">
+          ${p.img.map((src, idx) => `<img src="${src}" alt="${p.name} - ${idx + 1}">`).join("")}
+        </div>
+        <div class="photo-indicator" id="indicator-${index}">
+          1 / ${p.img.length}
+        </div>
+        <div class="dots" id="dots-${index}">
+          ${p.img.map((_, idx) => `<span class="dot ${idx === 0 ? 'active' : ''}"></span>`).join("")}
+        </div>
+        <h2>${p.name}</h2>
+        <p>${p.desc}</p>
+        <button class="btn btn-buy" onclick="pesanWA('${p.name}')">Pesan via WhatsApp</button>
+      `;
+
+      // Intersection Observer untuk slider
+      const slider = document.getElementById(`slider-${index}`);
+      const indicator = document.getElementById(`indicator-${index}`);
+      const dots = document.getElementById(`dots-${index}`).children;
+      const images = slider.querySelectorAll("img");
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const currentIndex = [...images].indexOf(entry.target);
+            indicator.textContent = `${currentIndex + 1} / ${images.length}`;
+            [...dots].forEach((dot, i) =>
+              dot.classList.toggle("active", i === currentIndex)
+            );
+          }
+        });
+      }, { root: slider, threshold: 0.6 });
+
+      images.forEach(img => observer.observe(img));
+
+      // Tampilkan halaman detail
+      homeDiv.style.display = "none";
+      detailDiv.style.display = "block";
+    }
+
+    function goHome() {
+      detailDiv.style.display = "none";
+      homeDiv.style.display = "grid";
+    }
+
+    function pesanWA(nama) {
+      const phone = "6283844641151"; // Ganti dengan nomor WA tujuan
+      const text = `Halo, kak. Saya tertarik dengan produk *${nama}* dan ingin memesan.`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
